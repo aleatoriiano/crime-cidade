@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Crime na Cidade do Aleh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">🔪 CRIME NA <b>CIDADE DO ALEH</b></div>
+  <p class="sub">O jogo de mistério da live — descubra o assassino!</p>
+
+  <!-- TELA DE ENTRADA -->
+  <section id="entrar">
+    <div class="card">
+      <label>Código da partida (aparece na live)</label>
+      <input id="inCode" inputmode="numeric" maxlength="4" placeholder="0000">
+      <label>Seu @ do TikTok</label>
+      <input id="inNick" autocapitalize="off" autocomplete="off" placeholder="@seuusuario">
+      <button class="btn red" id="btnJogar">🎮 JOGAR</button>
+      <button class="btn ghost" id="btnJuri">⚖️ Só quero ser júri</button>
+    </div>
+    <p class="mut small center">Ninguém vê seu papel além de você. Não mostre sua tela!</p>
+  </section>
+
+  <!-- TELA DO JOGO -->
+  <section id="jogo" class="hide">
+    <div class="phase"><div class="t" id="phaseT"></div><div class="clock" id="clock"></div></div>
+    <div class="card role hidden" id="roleCard">
+      <div class="hint">👆 Toque para ver seu papel (esconda a tela!)</div>
+      <div class="inner">
+        <div class="big" id="roleEmoji"></div>
+        <div class="name" id="roleName"></div>
+        <div class="mut" id="roleDesc"></div>
+        <div id="team" class="small" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <div id="panel"></div>
+    <div class="card hide" id="msgsCard"><h3>🔒 Só você vê</h3><ul class="feed msgs" id="msgs"></ul></div>
+    <div class="card"><h3>📜 O que está acontecendo</h3><ul class="feed" id="feed"></ul></div>
+    <button class="btn ghost" id="btnSair">Trocar de partida</button>
+  </section>
+</div>
+<script type="module" src="jogador.js"></script>
+</body>
+</html>

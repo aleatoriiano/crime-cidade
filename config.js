@@ -1,0 +1,3 @@
+// Projeto Supabase "crime-cidade"
+export const SUPABASE_URL = 'https://ciymfaysxiekiadhsbpx.supabase.co';
+export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNpeW1mYXlzeGlla2lhZGhzYnB4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NDIzMDAsImV4cCI6MjExMTMxODMwMH0.OpKqXb8qp4T8P3oSpSgDLtdsLndivfS0UwOklgmUyGY';

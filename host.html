@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Host — Crime na Cidade do Aleh</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .prow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .prow .n{flex:1;font-weight:700;word-break:break-all}
+  .mini{border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer;background:var(--line);color:var(--txt)}
+  .ev{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .ev .x{flex:1} .ev.off .x{opacity:.35;text-decoration:line-through}
+  .switch{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .switch input{width:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">🎛️ PAINEL DO <b>HOST</b></div>
+  <p class="sub">Abra no celular — assim nada aparece na tela da live.</p>
+
+  <section id="login">
+    <div class="card">
+      <h3>Nova partida</h3>
+      <label>Crie uma chave secreta (só você sabe)</label>
+      <input id="newKey" type="password" placeholder="mínimo 4 caracteres">
+      <button class="btn red" id="btnCreate">Criar partida</button>
+    </div>
+    <div class="card">
+      <h3>Abrir partida existente</h3>
+      <div class="row"><input id="oCode" inputmode="numeric" maxlength="4" placeholder="código"><input id="oKey" type="password" placeholder="chave"></div>
+      <button class="btn" id="btnOpen">Abrir</button>
+    </div>
+  </section>
+
+  <section id="panel" class="hide">
+    <div class="card center">
+      <div class="mut small">CÓDIGO DA PARTIDA</div>
+      <div class="code" id="code"></div>
+      <div class="small">Jogadores: <a id="lnkPlay" target="_blank"></a></div>
+      <div class="small">Tela da live: <a id="lnkLive" target="_blank"></a></div>
+      <div class="small">Com voz do narrador: <a id="lnkVoz" target="_blank"></a></div>
+    </div>
+
+    <div class="phase"><div class="t" id="phase"></div><div class="clock" id="clock"></div></div>
+    <div class="card">
+      <div id="info" class="mut small"></div>
+      <button class="btn red" id="btnMain"></button>
+      <label class="switch"><input type="checkbox" id="auto"> Avançar sozinho quando o tempo acabar</label>
+      <label class="switch"><input type="checkbox" id="reqVerify"> Exigir confirmação pelo comentário na live</label>
+      <div class="row">
+        <button class="btn ghost" id="btnEnd">⏹ Encerrar</button>
+        <button class="btn ghost" id="btnReset">🔄 Nova partida</button>
+      </div>
+    </div>
+
+    <div class="card"><h3>👥 Jogadores <span id="pc" class="tag"></span></h3><div id="plist"></div></div>
+    <div class="card"><h3>🛡️ Moderação da tela</h3><p class="mut small">Toque em 🙈 para esconder uma mensagem da live.</p><div id="evs"></div></div>
+    <button class="btn ghost" id="btnLogout">Sair do painel</button>
+  </section>
+</div>
+<script type="module" src="host.js"></script>
+</body>
+</html>
